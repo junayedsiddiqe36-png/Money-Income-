@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CYN Earn — Watch, Complete Tasks & Earn USDT</title>
+
+  <!-- Telegram Mini App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Firebase Realtime Database Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast-box"></div>
+
+  <div class="app-shell">
+
+    <!-- ====================================================================
+         1. HOME SCREEN
+         ==================================================================== -->
+    <section id="screen-home" class="screen active">
+      <div class="home-topbar">
+        <div class="user-mini" onclick="App.navigate('account')">
+          <div id="homeAvatar" class="avatar-circle">J</div>
+          <div class="user-mini-name">
+            <span id="homeUserName">JUNAYED</span>
+            <span class="c-badge">C</span>
+          </div>
+        </div>
+        <div class="brand-pill">
+          <div class="brand-logo-box">C</div>
+          <span id="homeBrandHandle" class="brand-handle">cynearn</span>
+        </div>
+      </div>
+
+      <!-- Balance Aurora Card -->
+      <div class="aurora-card">
+        <div class="balance-top-row">
+          <span class="balance-label">Total balance</span>
+          <button id="toggleBalanceBtn" class="eye-btn" aria-label="Toggle balance visibility">
+            <svg id="eyeIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <div class="balance-main">
+          <span id="homeBalanceVal" class="balance-amount">0.002</span>
+          <span class="balance-unit currency-lbl">USDT</span>
+        </div>
+        <div id="homeTotalEarnedSub" class="balance-sub">Total earned 0.002 USDT</div>
+      </div>
+
+      <!-- 4x3 Circular Action Grid (NO Deposit!) -->
+      <div class="action-grid">
+        <button class="action-item" onclick="App.navigate('withdraw')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <path d="M18 19v-3m0 0l-2 2m2-2l2 2"></path>
+            </svg>
+          </div>
+          <span class="action-label">Withdraw</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('watch')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="13" rx="3"></rect>
+              <path d="M8 3l4 3 4-3"></path>
+              <polygon points="10 10 15 12.5 10 15 10 10" fill="currentColor"></polygon>
+            </svg>
+          </div>
+          <span class="action-label">Watch</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('daily')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12"></polyline>
+              <rect x="2" y="7" width="20" height="5" rx="1"></rect>
+              <line x1="12" y1="22" x2="12" y2="7"></line>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+            </svg>
+          </div>
+          <span class="action-label">Daily Gift</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('promo')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16v16l-3-2-3 2-2-2-2 2-3-2-3 2V4z"></path>
+              <line x1="9" y1="14" x2="15" y2="8"></line>
+              <circle cx="9.5" cy="8.5" r="0.8" fill="currentColor"></circle>
+              <circle cx="14.5" cy="13.5" r="0.8" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <span class="action-label">Promo</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('tasks')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="10" r="6"></circle>
+              <path d="M14.5 14.5a6 6 0 1 0 3-8.5"></path>
+              <path d="M10 7.5v5M8.5 9h3"></path>
+            </svg>
+          </div>
+          <span class="action-label">Tasks</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('competition')">
+          <span class="hot-badge">HOT</span>
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+          </div>
+          <span class="action-label">Competition</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('leaderboard')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 21v-7H3v7h5zm8 0v-4h5v4h-5zm-8 0h8V10H8v11z"></path>
+              <polygon points="12 2 13.4 4.8 16.5 5.2 14.2 7.4 14.8 10.5 12 9 9.2 10.5 9.8 7.4 7.5 5.2 10.6 4.8 12 2"></polygon>
+            </svg>
+          </div>
+          <span class="action-label">Leaderboard</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('invite')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
+              <circle cx="10" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <span class="action-label">Invite</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('history')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+          </div>
+          <span class="action-label">History</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('alerts')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <span class="action-label">Alerts</span>
+        </button>
+
+        <button class="action-item" onclick="App.openCommunity()">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13"></path>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </div>
+          <span class="action-label">Channel</span>
+        </button>
+
+        <button class="action-item" onclick="App.navigate('support')">
+          <div class="action-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <span class="action-label">Support</span>
+        </button>
+      </div>
+
+      <!-- Home Invite Link Card -->
+      <div class="home-invite-card">
+        <div class="home-invite-head">
+          <span class="home-invite-title">Invite link</span>
+          <button class="details-link" onclick="App.navigate('invite')">Details &rsaquo;</button>
+        </div>
+        <div class="home-invite-row">
+          <div class="invite-url-pill">
+            <span id="homeInviteUrl" class="invite-url-text">https://t.me/cynearnbot?startapp=7180835255</span>
+            <button class="mini-copy-btn" onclick="App.copyRefLink()" title="Copy Link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          <button class="cyan-pill-btn" onclick="App.shareRefLink()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 2L11 13"></path>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            Share
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. WATCH & EARN SCREEN (Screenshot 6)
+         ==================================================================== -->
+    <section id="screen-watch" class="screen">
+      <div class="sub-header">
+        <button class="icon-circle-btn" onclick="App.navigate('home')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="sub-title">Watch &amp; Earn</div>
+        <div class="today-earned-pill">
+          <span id="watchTodayAmt" class="amt">+0.00 USDT</span>
+          <span class="lbl">today</span>
+        </div>
+      </div>
+
+      <div class="watch-hero-card">
+        <div class="watch-card-top">
+          <div class="status-chip">
+            <span class="pulse-dot"></span>
+            <span id="watchStatusText">READY TO CLAIM</span>
+          </div>
+          <div id="watchRewardPill" class="reward-glow-pill">+0.002 USDT</div>
+        </div>
+
+        <div class="radar-stage">
+          <div class="radar-ring r1"></div>
+          <div class="radar-ring r2"></div>
+          <div class="radar-ring r3"></div>
+          <button id="playAdBtn" class="play-ad-btn" onclick="App.handleWatchAd()">
+            <span id="playAdIconWrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>
+            </span>
+          </button>
+        </div>
+
+        <div id="watchCardTitle" class="watch-ad-title">Sponsored Banner Ad</div>
+        <div id="watchCardDesc" class="watch-ad-desc">View the sponsored ad to earn instant USDT credit</div>
+      </div>
+
+      <div class="ad-mode-tabs">
+        <button id="tabModeSponsored" class="ad-mode-tab active" onclick="App.switchAdMode('sponsored')">
+          Sponsored Ad · <span id="lblSponsoredRw" class="amt-inline">+0.002</span>
+        </button>
+        <button id="tabModeInstant" class="ad-mode-tab" onclick="App.switchAdMode('instant')">
+          Instant Offer · <span id="lblInstantRw" class="amt-inline">+0.0015</span>
+        </button>
+      </div>
+
+      <div class="quota-card">
+        <div class="quota-head">
+          <span>Daily Quota · <span id="quotaCountText">0 / 20</span></span>
+          <span id="quotaLeftText" class="quota-left">20 left</span>
+        </div>
+        <div id="quotaBarsContainer" class="quota-bars"></div>
+        <div id="quotaFooterText" class="quota-foot">5s cooldown · Resets 00:00</div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. TASKS SCREEN (Screenshot 5)
+         ==================================================================== -->
+    <section id="screen-tasks" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">Tasks</div>
+        <div style="width:62px"></div>
+      </div>
+
+      <div class="aurora-card tasks-banner">
+        <div class="tasks-banner-top">
+          <span class="balance-label">Total Task Rewards</span>
+          <span class="active-count-pill">
+            <span class="pulse-dot"></span>
+            <span id="tasksActiveBadge">3 Active</span>
+          </span>
+        </div>
+        <div class="balance-main" style="margin-bottom:4px">
+          <span id="tasksTotalEarnedVal" class="balance-amount" style="font-size:36px">0.00</span>
+          <span class="balance-unit currency-lbl">USDT</span>
+        </div>
+        <div class="tasks-stats-strip">
+          <div>Available: <strong id="tStatAvail">0</strong></div>
+          <div>In Review: <strong id="tStatReview">0</strong></div>
+          <div>Completed: <strong id="tStatDone">0</strong></div>
+        </div>
+      </div>
+
+      <div class="seg-tabs">
+        <button id="taskTabAvail" class="seg-tab active" onclick="App.switchTaskTab('available')">Available</button>
+        <button id="taskTabReview" class="seg-tab" onclick="App.switchTaskTab('review')">In Review</button>
+        <button id="taskTabDone" class="seg-tab" onclick="App.switchTaskTab('completed')">Completed</button>
+      </div>
+
+      <div class="section-overline">SOCIAL TASKS</div>
+      <div id="tasksListContainer" class="task-list"></div>
+    </section>
+
+    <!-- ====================================================================
+         4. INVITE SCREEN (Screenshot 2)
+         ==================================================================== -->
+    <section id="screen-invite" class="screen">
+      <div class="home-topbar">
+        <div class="user-mini" onclick="App.navigate('account')">
+          <div id="invTopAvatar" class="avatar-circle">J</div>
+          <div class="user-mini-name">
+            <span id="invTopName">JUNAYED</span>
+            <span class="c-badge">C</span>
+          </div>
+        </div>
+        <button class="icon-circle-btn" onclick="App.navigate('account')" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ref-bar-full">
+        <span id="inviteFullUrl" class="ref-bar-url">https://t.me/cynearnbot?startapp=7180835255</span>
+        <button class="icon-circle-btn" style="width:34px;height:34px" onclick="App.copyRefLink()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Chamfered Twin Stat Cards -->
+      <div class="chamfer-grid">
+        <div class="chamfer-card left-cut">
+          <div id="invCountVal" class="chamfer-val">0</div>
+          <div class="chamfer-lbl">My Invites</div>
+        </div>
+        <div class="chamfer-card right-cut">
+          <div class="chamfer-val">
+            <span id="invEarnedVal">0.00</span>
+            <span class="unit currency-lbl">USDT</span>
+          </div>
+          <div class="chamfer-lbl">Amount earned</div>
+        </div>
+      </div>
+
+      <div class="invite-cta-card">
+        <div class="invite-cta-left">
+          <h3 id="inviteCtaHeading">Invite to Cynearn</h3>
+          <p id="inviteCtaSub">Share your personal invite link to bring people to Cynearn.</p>
+          <div class="invite-btn-row">
+            <button class="cyan-pill-btn" onclick="App.shareRefLink()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Share Link
+            </button>
+            <button class="dark-pill-btn" onclick="App.copyRefLink()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+        <div class="invite-avatars-pair">
+          <div id="invCtaAvatar" class="avatar-circle">J</div>
+          <div class="plus-circle">+</div>
+        </div>
+      </div>
+
+      <div class="seg-tabs">
+        <button id="invTabActive" class="seg-tab active" onclick="App.switchInviteTab('active')">Active</button>
+        <button id="invTabPending" class="seg-tab" onclick="App.switchInviteTab('pending')">Pending</button>
+      </div>
+
+      <div style="font-size:15px;font-weight:700;margin-bottom:12px">Invited List</div>
+      <div id="invitedListContainer"></div>
+    </section>
+
+    <!-- ====================================================================
+         5. ACCOUNT SCREEN (Screenshot 1 — NO Deposit!)
+         ==================================================================== -->
+    <section id="screen-account" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">Account</div>
+        <div style="width:62px"></div>
+      </div>
+
+      <div class="profile-hero-card">
+        <div id="accWatermark" class="profile-watermark">CYNEARN</div>
+        <div id="accBigAvatar" class="profile-big-avatar">J</div>
+        <div class="profile-name">
+          <span id="accName">JUNAYED</span>
+          <span class="c-badge">C</span>
+        </div>
+        <div class="profile-sub-row">
+          <span id="accUsername">@junayeds35</span>
+          <span>·</span>
+          <span class="uid-chip" onclick="App.copyUid()">
+            <span id="accUid">#7180835255</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="chamfer-grid">
+        <div class="chamfer-card left-cut">
+          <div class="chamfer-val">
+            <span id="accAvailBal">0.002</span>
+            <span class="unit currency-lbl">USDT</span>
+          </div>
+          <div class="chamfer-lbl">Available Balance</div>
+        </div>
+        <div class="chamfer-card right-cut">
+          <div class="chamfer-val">
+            <span id="accTotalEarned">0.002</span>
+            <span class="unit currency-lbl">USDT</span>
+          </div>
+          <div class="chamfer-lbl">Total Earned</div>
+        </div>
+      </div>
+
+      <!-- Menu Rows (Deposit Removed as requested!) -->
+      <div class="menu-list">
+        <button class="menu-row" onclick="App.navigate('withdraw')">
+          <div class="menu-row-left">
+            <div class="menu-ico-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="3"></rect><circle cx="12" cy="12" r="2.5"></circle></svg>
+            </div>
+            <span>Withdraw USDT</span>
+          </div>
+          <span style="color:var(--text-muted)">&rsaquo;</span>
+        </button>
+
+        <button class="menu-row" onclick="App.navigate('history')">
+          <div class="menu-row-left">
+            <div class="menu-ico-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>
+            </div>
+            <span>Transaction History</span>
+          </div>
+          <span style="color:var(--text-muted)">&rsaquo;</span>
+        </button>
+
+        <button class="menu-row" onclick="App.navigate('invite')">
+          <div class="menu-row-left">
+            <div class="menu-ico-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+            </div>
+            <span>Invite Friends</span>
+          </div>
+          <span style="color:var(--text-muted)">&rsaquo;</span>
+        </button>
+
+        <button class="menu-row" onclick="App.navigate('promo')">
+          <div class="menu-row-left">
+            <div class="menu-ico-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h16v16l-3-2-3 2-2-2-2 2-3-2-3 2V4z"></path><line x1="9" y1="14" x2="15" y2="8"></line></svg>
+            </div>
+            <span>Redeem Promo Code</span>
+          </div>
+          <span style="color:var(--text-muted)">&rsaquo;</span>
+        </button>
+
+        <button class="menu-row" onclick="App.navigate('support')">
+          <div class="menu-row-left">
+            <div class="menu-ico-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <span>Help &amp; Support</span>
+          </div>
+          <span style="color:var(--text-muted)">&rsaquo;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. WITHDRAW USDT SCREEN
+         ==================================================================== -->
+    <section id="screen-withdraw" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">
+          <span class="usdt-circle">₮</span>
+          <span>Withdraw USDT</span>
+        </div>
+        <button class="icon-circle-btn" onclick="App.navigate('history')" title="History">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>
+        </button>
+      </div>
+
+      <div class="network-selector-wrap">
+        <select id="withdrawNetworkSelect" class="network-select" onchange="App.onNetworkChange()"></select>
+      </div>
+
+      <div class="form-card">
+        <div class="form-row-between">
+          <span>Withdraw Amount</span>
+          <span>Available: <strong id="wdAvailText" style="color:var(--accent)">0.002 USDT</strong></span>
+        </div>
+
+        <div class="input-box">
+          <span class="usdt-circle">₮</span>
+          <input id="wdAmountInput" type="number" step="0.001" min="0" placeholder="0.00" oninput="App.updateWithdrawSummary()" />
+          <span style="color:var(--text-secondary);font-weight:600;font-size:13.5px">USDT</span>
+        </div>
+
+        <div class="quick-amt-grid">
+          <button type="button" class="quick-amt-btn" onclick="App.setWithdrawQuick('min')">Min</button>
+          <button type="button" class="quick-amt-btn" onclick="App.setWithdrawQuick(5)">5</button>
+          <button type="button" class="quick-amt-btn" onclick="App.setWithdrawQuick(10)">10</button>
+          <button type="button" class="quick-amt-btn" onclick="App.setWithdrawQuick(25)">25</button>
+          <button type="button" class="quick-amt-btn" onclick="App.setWithdrawQuick('max')">MAX</button>
+        </div>
+
+        <div class="form-row-between" style="margin-top:4px">
+          <span id="wdAddressLabel">Destination Address / UID</span>
+        </div>
+        <div class="input-box text-sm">
+          <input id="wdAddressInput" type="text" placeholder="Enter Wallet Address or UID" />
+        </div>
+
+        <button id="submitWithdrawBtn" class="full-cyan-btn" onclick="App.submitWithdrawal()">
+          Request Withdrawal
+        </button>
+      </div>
+
+      <div class="info-kv-list">
+        <div class="info-kv-row">
+          <span class="k">Minimum Withdrawal</span>
+          <span id="wdMinInfo" class="v">10.00 USDT</span>
+        </div>
+        <div class="info-kv-row">
+          <span class="k">Network Fee</span>
+          <span id="wdFeeInfo" class="v">0.00 USDT</span>
+        </div>
+        <div class="info-kv-row">
+          <span class="k">You Will Receive</span>
+          <span id="wdNetReceiveInfo" class="v accent">0.00 USDT</span>
+        </div>
+        <div class="info-kv-row">
+          <span class="k">Telegram Chat Alert</span>
+          <span class="v accent">Instant Notification</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. COMPETITION SCREEN (Screenshot 3)
+         ==================================================================== -->
+    <section id="screen-competition" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">Competition</div>
+        <div style="width:62px"></div>
+      </div>
+
+      <div class="seg-tabs">
+        <button id="compTabLive" class="seg-tab active" onclick="App.switchCompTab('live')">Live</button>
+        <button id="compTabHist" class="seg-tab" onclick="App.switchCompTab('history')">History</button>
+      </div>
+
+      <div id="compLiveView">
+        <div class="comp-card">
+          <div class="comp-top-bar">
+            <span class="live-tag"><span class="pulse-dot"></span> LIVE</span>
+            <span id="compEndsPill" class="ends-pill">Ends in 4d 19h 18m</span>
+          </div>
+          <div id="compTitleSub" class="comp-subtitle">1000$ Weekly Referral Sprint</div>
+          <div class="comp-pool"><span id="compTotalPool" style="font-size:32px">1,000.00</span> <span>USDT</span></div>
+
+          <div class="prize-tiers-row">
+            <div>
+              <div class="tier-lbl">1st</div>
+              <div id="compPrize1" class="tier-val">$400</div>
+            </div>
+            <div>
+              <div class="tier-lbl">2nd</div>
+              <div id="compPrize2" class="tier-val">$200</div>
+            </div>
+            <div>
+              <div class="tier-lbl">3rd</div>
+              <div id="compPrize3" class="tier-val">$150</div>
+            </div>
+          </div>
+
+          <div id="compExtraTiers" class="more-tiers">+47 more prize tiers</div>
+
+          <div class="your-rank-row">
+            <span>Your Rank: <strong id="compYourRank" style="color:#fff">—</strong> · <span id="compYourInvites">0 active invites</span></span>
+            <button class="cyan-pill-btn" style="padding:8px 18px" onclick="App.shareRefLink()">Invite</button>
+          </div>
+        </div>
+
+        <div id="compPodiumContainer" class="podium-wrap"></div>
+        <div id="compRestList" class="list-stack"></div>
+      </div>
+
+      <div id="compHistoryView" style="display:none">
+        <div id="compHistoryList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. LEADERBOARD SCREEN
+         ==================================================================== -->
+    <section id="screen-leaderboard" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">Top Earners</div>
+        <div style="width:62px"></div>
+      </div>
+      <div id="leaderboardContainer" class="list-stack"></div>
+    </section>
+
+    <!-- ====================================================================
+         9. DAILY GIFT SCREEN
+         ==================================================================== -->
+    <section id="screen-daily" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">Daily Gift</div>
+        <div style="width:62px"></div>
+      </div>
+
+      <div class="form-card" style="text-align:center">
+        <h3 style="font-size:19px;margin-bottom:6px">7-Day Check-in Streak</h3>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:18px">Claim your free USDT gift every 24 hours to build your streak!</p>
+        <div id="dailyStreakGrid" class="streak-grid"></div>
+        <button id="claimDailyBtn" class="full-cyan-btn" onclick="App.handleClaimDaily()">Claim Today's Gift</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. PROMO CODE SCREEN
+         ==================================================================== -->
+    <section id="screen-promo" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">Promo Code</div>
+        <div style="width:62px"></div>
+      </div>
+
+      <div class="form-card">
+        <h3 style="font-size:18px;margin-bottom:6px">Redeem Gift Code</h3>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Enter official promo codes from our Telegram channel to claim instant USDT.</p>
+        <div class="input-box text-sm">
+          <input id="promoCodeInput" type="text" placeholder="ENTER PROMO CODE (e.g. CYNEARN2026)" style="text-transform:uppercase;font-weight:700;letter-spacing:0.6px" />
+        </div>
+        <button class="full-cyan-btn" onclick="App.handleRedeemPromo()">Redeem Bonus</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         11. TRANSACTION HISTORY SCREEN
+         ==================================================================== -->
+    <section id="screen-history" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">History</div>
+        <div style="width:62px"></div>
+      </div>
+
+      <div class="seg-tabs">
+        <button id="histTabAll" class="seg-tab active" onclick="App.switchHistoryTab('all')">All</button>
+        <button id="histTabEarn" class="seg-tab" onclick="App.switchHistoryTab('earn')">Earnings</button>
+        <button id="histTabWd" class="seg-tab" onclick="App.switchHistoryTab('withdraw')">Withdrawals</button>
+      </div>
+
+      <div id="historyListContainer" class="list-stack"></div>
+    </section>
+
+    <!-- ====================================================================
+         12. ALERTS SCREEN
+         ==================================================================== -->
+    <section id="screen-alerts" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">Alerts</div>
+        <div style="width:62px"></div>
+      </div>
+      <div id="alertsListContainer" class="list-stack"></div>
+    </section>
+
+    <!-- ====================================================================
+         13. SUPPORT SCREEN
+         ==================================================================== -->
+    <section id="screen-support" class="screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="App.navigate('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div class="sub-title">Help &amp; Support</div>
+        <div style="width:62px"></div>
+      </div>
+
+      <div class="form-card">
+        <h3 style="font-size:17px;margin-bottom:8px">Need Assistance?</h3>
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:16px">
+          For withdrawal inquiries, partnership sponsorships, or account issues, reach out to our 24/7 Telegram support team.
+        </p>
+        <button class="full-cyan-btn" style="margin-bottom:10px" onclick="App.openSupport()">Contact Telegram Support</button>
+        <button class="dark-pill-btn" style="width:100%;padding:13px" onclick="App.openCommunity()">Join Official Announcements</button>
+      </div>
+
+      <div class="list-stack">
+        <div class="list-item-card" style="display:block">
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px">How do Invites become Active?</div>
+          <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.45">When a friend joins via your referral link and completes at least 1 task or watches 1 sponsored ad, they become an Active Invite and unlock your referral bonus.</div>
+        </div>
+        <div class="list-item-card" style="display:block">
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px">How fast are USDT Withdrawals?</div>
+          <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.45">All withdrawals send an instant confirmation to your Telegram chat and are processed shortly after verification.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ======================================================================
+       FLOATING BOTTOM NAVIGATION BAR
+       ====================================================================== -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav">
+      <button id="nav-home" class="nav-item active" onclick="App.navigate('home')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"></path>
+          <line x1="9" y1="16" x2="15" y2="16"></line>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button id="nav-tasks" class="nav-item" onclick="App.navigate('tasks')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5" rx="1"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+        <span>Tasks</span>
+      </button>
+
+      <button id="nav-invite" class="nav-item" onclick="App.navigate('invite')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
+          <circle cx="10" cy="7" r="4"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>Invite</span>
+      </button>
+
+      <button id="nav-account" class="nav-item" onclick="App.navigate('account')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Manual Task Proof Modal -->
+  <div id="proofModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 id="proofModalTitle" style="font-size:17px;margin-bottom:6px">Submit Task Proof</h3>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px">
+        Complete the task first, then enter your username or profile link below for verification.
+      </p>
+      <div class="input-box text-sm">
+        <input id="proofTextInput" type="text" placeholder="Your @username or proof link" />
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="dark-pill-btn" style="flex:1" onclick="App.closeProofModal()">Cancel</button>
+        <button class="cyan-pill-btn" style="flex:1" onclick="App.confirmProofSubmit()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Scripts -->
+  <script src="config.js"></script>
+  <script src="js/firebase-db.js"></script>
+  <script src="js/telegram-bot.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
