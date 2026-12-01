@@ -17,10 +17,10 @@ window.APP_CONFIG = {
   TELEGRAM: {
     // @BotFather থেকে পাওয়া আপনার বটের টোকেন এখানে বসান
     // উদাহরণ: "7123456789:AAHxyz1234567890abcdefghijklmnop"
-    BOT_TOKEN: "YOUR_TELEGRAM_BOT_TOKEN_HERE",
+    BOT_TOKEN: "9001961468:AAE_FmjaLcqiZSwqJ7vOUGNiBUQJrbSZNbg",
 
     // আপনার বটের ইউজারনেম (@ ছাড়া লিখুন, যেমন: "cynearnbot")
-    BOT_USERNAME: "cynearnbot",
+    BOT_USERNAME: "cyneranx_bot",
 
     // যদি @BotFather এ /newapp দিয়ে আলাদা Short Name বানান তবে এখানে দিন (খালি রাখলে Main Mini App লিংক ?startapp= কাজ করবে)
     MINI_APP_SHORTNAME: "",
@@ -44,14 +44,13 @@ window.APP_CONFIG = {
   // Firebase Console -> Project Settings -> Web App থেকে পাওয়া তথ্য এখানে বসান।
   // (যতক্ষণ এখানে আসল apiKey ও databaseURL না বসাবেন, ততক্ষণ ডেমো/প্রিভিউ মোডে কাজ করবে)
   FIREBASE_CONFIG: {
-    apiKey: "YOUR_FIREBASE_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-  },
+ apiKey: "AIzaSyBLKGKLm7geQvaaQVlAGi9-KfLwDoeX4og",
+  authDomain: "quick-earn-zone--min.firebaseapp.com",
+  databaseURL: "https://quick-earn-zone--min-default-rtdb.firebaseio.com",
+  projectId: "quick-earn-zone--min",
+  storageBucket: "quick-earn-zone--min.firebasestorage.app",
+  messagingSenderId: "72136185458",
+  appId: "1:72136185458:web:940f0bbc25b1ac949854eb"};
 
   // ৪. ডিফল্ট অ্যাড নেটওয়ার্ক সেটিংস (Admin Panel থেকেও লাইভ পরিবর্তন করা যাবে)
   ADS_DEFAULT: {
